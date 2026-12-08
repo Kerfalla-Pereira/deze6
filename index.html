@@ -47,8 +47,8 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spac
 .top .bt{min-height:44px;padding:0 18px;font-size:15px}
 .top nav .bt:hover{color:#14110a}
 
-.abre{height:150vh;position:relative}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050404}
+.abre{height:100vh;height:100svh;position:relative}
+.palco{position:relative;height:100%;overflow:hidden;overflow:clip;background:#050404}
 .cena{position:absolute;left:0;top:0;transform-origin:0 0}
 .cena>img{width:100%;height:100%;max-width:none}
 .vao{position:absolute;left:28.516%;top:40.625%;width:43.49%;height:43.555%;overflow:hidden;background:#000}
@@ -81,6 +81,8 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spac
 .pal::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(var(--preto),transparent 16%),linear-gradient(90deg,rgba(10,9,9,.94) 18%,rgba(10,9,9,.62) 32%,transparent 46%)}
 #solto,.pal::after{z-index:2}
 .vitor .tx{z-index:3}
+.mexe{position:absolute;z-index:4;left:50%;bottom:9%;transform:translateX(-50%);min-height:44px;padding:0 18px;border:2px solid var(--amarelo);border-radius:22px;background:rgba(10,9,9,.9);color:#fff;font:800 14px Montserrat,system-ui,sans-serif;white-space:nowrap;transition:opacity .6s}
+.mexe[hidden]{display:none}.mexe.foi{opacity:0;pointer-events:none}
 .pal::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 76%,var(--preto))}
 #fundo,#cad{transform:scale(1.04);will-change:transform}
 #solto{transform-origin:74% 100%;transform:translateY(16px) scale(1.04);will-change:transform;filter:drop-shadow(0 0 26px rgba(0,0,0,.6))}
@@ -275,7 +277,7 @@ footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
 </section>
 
 <section class="vitor" id="vitor">
-  <div class="pal" id="pal"><img id="fundo" src="img/vitor-fundo.webp" alt="" loading="lazy"><img id="cad" src="img/cadeira.webp" alt="" loading="lazy"><img id="solto" src="img/vitor-solto.webp" alt="Vitor Alves de braços cruzados, com a máquina na mão e o moletom da Deze6" loading="lazy"></div>
+  <div class="pal" id="pal"><img id="fundo" src="img/vitor-fundo.webp" alt="" loading="lazy"><img id="cad" src="img/cadeira.webp" alt="" loading="lazy"><img id="solto" src="img/vitor-solto.webp" alt="Vitor Alves de braços cruzados, com a máquina na mão e o moletom da Deze6" loading="lazy"><button type="button" class="mexe" id="mexe" hidden>Ativar movimento</button></div>
   <div class="tx">
     <h2>Vitor Alves</h2>
     <p>Barbeiro e dono da Deze6. Do degradê ao freestyle, cada corte é feito com a atenção e a qualidade que você merece.</p>
@@ -400,7 +402,7 @@ document.querySelectorAll('.lj [data-p]').forEach(c=>{c.querySelector('figcaptio
 /* porta de aço: 0 fechada, sobe, depois a câmera entra no salão */
 const abre=$('inicio'),cena=$('cena'),lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=t=>t*t*(3-2*t);
 const V={x:.28516,y:.40625,w:.4349,h:.43555};
-let pos=0,alvo=0,ant=0,trv=0,saiu=false;
+let pos=0,alvo=0,ant=0;
 const desenha=()=>{
   const W=abre.firstElementChild.clientWidth,H=abre.firstElementChild.clientHeight,r=abre.getBoundingClientRect();
   const p=calmo?.5:pos;
@@ -416,30 +418,43 @@ const desenha=()=>{
   $('vao').style.setProperty('--s',1-z);
   const f=$('fora'),d=$('dentro'),of=calmo?1:1-lim((p-(cel?.42:.06))/.12),od=calmo?0:lim((p-.72)/.14);
   document.querySelector('.sombra').style.height=52-(cel?0:20)*z+'%';document.querySelector('.sombra').style.opacity=Math.max(of,od);f.style.opacity=of;f.style.visibility=of?'visible':'hidden';d.style.opacity=od;d.style.visibility=od?'visible':'hidden';$('pts').classList.toggle('on',od>.9);
-  $('top').style.setProperty('--pg',100*scrollY/Math.max(1,document.documentElement.scrollHeight-H)+'%');$('top').classList.toggle('on',r.bottom<H*1.02+2||calmo&&scrollY>80);
+  $('top').style.setProperty('--pg',100*scrollY/Math.max(1,document.documentElement.scrollHeight-H)+'%');$('top').classList.toggle('on',r.bottom<H*.6||calmo&&scrollY>80);
 };
 let q=0;const pede=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;desenha()})};
 addEventListener('resize',pede);
-/* um scroll abre a porta inteira e segura um instante em "Pode entrar" */
-const passo=t=>{const d=Math.min(50,t-ant)/2600;ant=t;pos=alvo?Math.min(1,pos+d):Math.max(0,pos-d*1.6);desenha();if(pos!==alvo)requestAnimationFrame(passo)};
-const anda=a=>{if(alvo===a)return;const parado=pos===alvo;alvo=a;if(parado){ant=performance.now();requestAnimationFrame(passo)}};
-const entra=()=>{if(!alvo){trv=performance.now()+3800;anda(1)}};
-const preso=()=>performance.now()<trv&&scrollY<innerHeight*.5;
+/* um scroll abre a porta; a rolagem só espera a animação e volta assim que "Pode entrar" aparece */
+const passo=t=>{const d=Math.min(50,t-ant)/2300;ant=t;pos=Math.min(1,pos+d);desenha();if(pos<1)requestAnimationFrame(passo)};
+const entra=()=>{if(!alvo){alvo=1;ant=performance.now();requestAnimationFrame(passo)}};
+const preso=()=>alvo&&pos<.86&&scrollY<5;
 addEventListener('wheel',e=>{if(calmo||e.ctrlKey||document.querySelector('dialog[open]'))return;if(!alvo&&scrollY<5&&e.deltaY>0){e.preventDefault();entra()}else if(preso()&&e.deltaY>0)e.preventDefault()},{passive:false});
 let ty=0;abre.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 abre.addEventListener('touchmove',e=>{if(calmo||e.touches.length>1||!e.cancelable)return;const sobe=ty-e.touches[0].clientY;if(sobe>0&&!alvo&&scrollY<5){e.preventDefault();if(sobe>6)entra()}else if(sobe>0&&preso())e.preventDefault()},{passive:false});
-addEventListener('scroll',()=>{if(!calmo){if(scrollY>innerHeight*.5){saiu=true;if(!alvo){alvo=1;if(pos===0)pos=1}}else if(scrollY<3&&saiu){saiu=false;trv=0;anda(0)}else if(scrollY>4&&!alvo)anda(1)}pede()},{passive:true});
+addEventListener('scroll',()=>{if(!calmo){if(scrollY>innerHeight*.5){alvo=1;pos=1}else if(scrollY>4)entra()}pede()},{passive:true});
 desenha();
 
-/* três profundidades (salão, cadeira, Vitor) acompanham o mouse; no toque, balançam de leve */
+/* três profundidades (salão, cadeira, Vitor) acompanham o mouse; no celular, seguem a inclinação do aparelho (sem sensor, balançam de leve) */
 if(!calmo){
-  const pal=$('pal'),so=$('solto'),mouse=matchMedia('(hover:hover)').matches;let mx=0,my=0,ix=0,iy=0,x=0,y=0,ult=0,ve=false;
-  const gira=t=>{if(!ve)return;if(!mouse){mx=Math.sin(t/2400)*.6;my=Math.sin(t/3300)*.5}
+  const pal=$('pal'),so=$('solto'),mouse=matchMedia('(hover:hover)').matches;let mx=0,my=0,ix=0,iy=0,x=0,y=0,ult=0,ve=false,sens=false;
+  const gira=t=>{if(!ve)return;if(!mouse&&!sens){mx=Math.sin(t/2400)*.6;my=Math.sin(t/3300)*.5}
     const c=1-Math.exp(-Math.min(50,t-ult)/320);ult=t;ix+=(mx-ix)*c;iy+=(my-iy)*c;x+=(ix-x)*c;y+=(iy-y)*c; /* duas suavizações: arranca e para devagar */
-    const u=pal.clientWidth/1440,a=Math.max(.45,u);
+    const u=pal.clientWidth/1440,a=Math.max(sens?.9:.45,u);
     so.style.transform=`translate(${x*16*a}px,${16*a+y*6*a}px) rotate(${x*.3}deg) scale(1.04)`;
     $('cad').style.transform=`translate(${x*6*a}px,${y*3*a}px) scale(1.04)`;$('fundo').style.transform=`translate(${-x*7*a}px,${-y*3*a}px) scale(1.04)`;requestAnimationFrame(gira)};
   if(mouse){$('vitor').addEventListener('pointermove',e=>{const r=pal.getBoundingClientRect();mx=lim((e.clientX-r.left)/r.width*2-1,-1,1);my=lim((e.clientY-r.top)/r.height*2-1,-1,1)});$('vitor').addEventListener('pointerleave',()=>mx=my=0)}
+  if(!mouse&&'DeviceOrientationEvent'in window){
+    const av=$('mexe'),DO=DeviceOrientationEvent;let g0=null,b0=0;
+    const le=e=>{if(e.gamma==null||e.beta==null)return;
+      const gi=(screen.orientation?screen.orientation.angle:window.orientation||0),d=Math.abs(gi)===90||gi===270,q=gi===90?1:-1;
+      const g=d?e.beta*q:e.gamma,b=d?-e.gamma*q:e.beta;
+      if(g0===null||Math.abs(g-g0)>60||Math.abs(b-b0)>60){g0=g;b0=b}
+      g0+=(g-g0)*.006;b0+=(b-b0)*.006; /* o centro acompanha o jeito de segurar */
+      mx=lim((g-g0)/16,-1,1);my=lim((b-b0)/16,-1,1);
+      if(!sens){sens=true;av.textContent='Balance o celular';av.disabled=true;av.hidden=false}
+      if(ve&&Math.abs(mx)>.5)av.classList.add('foi')};
+    addEventListener('deviceorientation',le);
+    /* iPhone só libera o sensor depois de um toque */
+    if(DO.requestPermission){setTimeout(()=>{if(!sens)av.hidden=false},1200);av.onclick=()=>DO.requestPermission().then(r=>{if(r==='granted'){removeEventListener('deviceorientation',le);addEventListener('deviceorientation',le);setTimeout(()=>{if(!sens)av.hidden=true},1500)}else av.hidden=true}).catch(()=>av.hidden=true)}
+  }
   new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!ve){ve=true;requestAnimationFrame(gira)}else ve=v}).observe(pal);
 }
 
