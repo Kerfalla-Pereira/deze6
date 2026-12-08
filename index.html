@@ -230,6 +230,7 @@ footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
  .ref main{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}.gde{height:min(48vh,120vw)}.ref .cx{padding-block:10px 22px;gap:12px}
  .m,.c{grid-column:span 12}.c .q{aspect-ratio:1}.s{grid-column:span 6}.s figcaption{font-size:16px;padding:12px 14px}.t .q{aspect-ratio:3/2}
 }
+@media(max-width:700px) and (hover:none){.gal.gal{overflow:hidden}}
 @media(max-width:700px){
  .fala .bt{width:100%}
  .pal::before{background:linear-gradient(var(--preto),transparent 14%)}.pal{height:auto;min-height:0;aspect-ratio:78/92}.pal img{object-position:100% 0}
@@ -472,13 +473,22 @@ if(!calmo){
 /* cortes: a passada revela cada foto quando o bloco entra na tela */
 if(!calmo){const g=$('gal');g.classList.add('pre');new IntersectionObserver(l=>{const v=l[0];if(v.intersectionRatio>.3){g.classList.remove('pre');g.classList.add('ver')}else if(!v.isIntersecting){g.classList.remove('ver');g.classList.add('pre')}},{threshold:[0,.3]}).observe(g)}
 
-/* cortes no celular: subir ou descer é sempre da página; só o gesto lateral passa as fotos */
-{const g=$('gal');let a=null;
-g.addEventListener('pointerdown',e=>{a=e.pointerType!=='mouse'&&e.isPrimary&&g.scrollWidth>g.clientWidth+4?{x:e.clientX,s:g.scrollLeft,t:e.timeStamp}:null});
-g.addEventListener('pointermove',e=>{if(a&&e.isPrimary&&Math.abs(e.clientX-a.x)>6)g.scrollLeft=a.s+a.x-e.clientX});
-const solta=e=>{if(!a||!e.isPrimary)return;const d=e.type==='pointerup'?a.x-e.clientX:0,w=g.children[1].offsetLeft-g.children[0].offsetLeft,i=Math.round(a.s/w),n=Math.abs(d)>w*.5||Math.abs(d)>30?Math.sign(d)*Math.max(1,Math.round(Math.abs(d)/w)):0;a=null;
-  if(Math.abs(g.scrollLeft-i*w)>1||n)g.scrollTo({left:lim(i+n,0,g.children.length-1)*w,behavior:calmo?'auto':'smooth'})};
-g.addEventListener('pointerup',solta);g.addEventListener('pointercancel',solta)}
+/* cortes no celular: o primeiro movimento do dedo decide. Para o lado passa as fotos, para cima ou para baixo é da página */
+{const g=$('gal');let d=null,arr=false;
+const passo1=()=>g.children[1].offsetLeft-g.children[0].offsetLeft,rola=()=>g.scrollWidth>g.clientWidth+4;
+const pega=(x,y)=>{d=rola()?{x,y,s:g.scrollLeft,u:x,e:null}:null};
+const move=(x,y)=>{if(!d)return false;const h=x-d.x,v=y-d.y;if(d.e===null){if(!h&&!v)return false;d.e=Math.abs(h)>=Math.abs(v)}if(!d.e)return false;d.u=x;g.scrollLeft=d.s-h;return true};
+const solta=()=>{if(!d)return;const m=d.x-d.u,w=passo1(),i=Math.round(d.s/w),lado=d.e;d=null;if(!lado)return;
+  const n=Math.abs(m)>24?Math.sign(m)*Math.max(1,Math.round(Math.abs(m)/w)):0;g.scrollTo({left:lim(i+n,0,g.children.length-1)*w,behavior:calmo?'auto':'smooth'})};
+g.addEventListener('touchstart',e=>{if(e.touches.length===1)pega(e.touches[0].clientX,e.touches[0].clientY);else solta()},{passive:true});
+g.addEventListener('touchmove',e=>{if(e.touches.length===1&&move(e.touches[0].clientX,e.touches[0].clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+g.addEventListener('touchend',solta);g.addEventListener('touchcancel',solta);
+/* janela estreita no computador: arrasta com o mouse */
+g.addEventListener('dragstart',e=>e.preventDefault());
+g.addEventListener('mousedown',e=>{arr=false;if(e.button===0)pega(e.clientX,e.clientY)});
+addEventListener('mousemove',e=>{if(d&&e.buttons&1&&move(e.clientX,e.clientY)&&Math.abs(e.clientX-d.x)>5)arr=true});
+addEventListener('mouseup',solta);
+g.addEventListener('click',e=>{if(arr){arr=false;e.stopPropagation();e.preventDefault()}},true)}
 
 /* quando a rolagem para entre dois blocos, ela termina no bloco para onde a pessoa ia; dentro de um bloco alto é livre */
 if(!calmo){const B=[...document.querySelectorAll('main>section,footer')];let dedo=false,de=scrollY,id=0;
