@@ -60,6 +60,10 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spac
 .fala p{margin-top:12px;font-size:clamp(16px,1.3vw,19px);max-width:34em}
 #dentro{opacity:0;visibility:hidden}
 .fala{pointer-events:none}.fala .bt{pointer-events:auto}
+.rola{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:50px;padding:0;border:0;background:none;color:#fff;font:800 17px Montserrat,system-ui,sans-serif;cursor:pointer}
+.rola svg{width:26px;stroke:var(--amarelo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:desce 1.5s ease-in-out infinite}
+@keyframes desce{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+@media(max-aspect-ratio:21/20){#fora{top:clamp(32px,7vh,68px);bottom:clamp(18px,4vh,40px);flex-flow:column nowrap;align-items:stretch}#fora p{margin-top:10px}.rola{align-self:center;flex-direction:column-reverse;gap:8px}}
 .pts{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
 .pts.on{opacity:1;visibility:visible}
 .pt{position:absolute;border:0;padding:0;background:none;color:#14110a;cursor:pointer;font:800 15px/1.2 Montserrat,system-ui,sans-serif}
@@ -217,7 +221,13 @@ footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
 @media(max-width:860px){
  .top nav a:not(.bt){display:none}
  .preco,.agenda .in{grid-template-columns:minmax(0,1fr)}
- .preco{min-height:0}.esq{padding:48px var(--g) 12px}.dir{order:2;min-height:0;aspect-ratio:1;max-height:640px;width:100%}.dir::after{background:linear-gradient(var(--preto),transparent 18%,transparent 45%,rgba(8,7,7,.94))}.dir div{left:var(--g);right:var(--g)}.esq li button{min-height:52px}.esq ul{margin-top:16px}
+ .preco{display:flex;flex-direction:column;min-height:0;padding-inline:var(--g);scroll-margin-top:24px}
+ .esq{display:contents}.esq h2{order:1;margin-bottom:16px}.dir{order:2;width:100%;min-height:0;height:clamp(250px,42vh,480px);border-radius:8px;touch-action:pan-y}.esq ul{order:3}.nota{order:4;margin-top:12px}
+ .dir::after{background:linear-gradient(transparent 40%,rgba(8,7,7,.92))}.dir div{left:16px;right:16px;bottom:16px;gap:10px}.dir p{font-size:16px;font-weight:600}
+ .esq ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+ .esq li,.esq li:last-child{border:0}.esq li button,.esq li [aria-pressed=true]{height:100%;min-height:60px;padding:8px 14px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;border-radius:8px;background:#1d1917;color:#fff;font-size:17px}
+ .esq li button span{font-size:15px;color:var(--amarelo)}.esq li button::before{display:none}
+ .esq li [aria-pressed=true]{background:var(--amarelo);color:#14110a}.esq li [aria-pressed=true] span{color:#14110a}
  .ref main{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}.gde{height:min(48vh,120vw)}.ref .cx{padding-block:10px 22px;gap:12px}
  .m,.c{grid-column:span 12}.c .q{aspect-ratio:1}.s{grid-column:span 6}.s figcaption{font-size:16px;padding:12px 14px}.t .q{aspect-ratio:3/2}
 }
@@ -262,7 +272,7 @@ footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
       </div></div>
     </div>
     <div class="sombra"></div>
-    <div class="fala" id="fora"><div><h1>Estamos abrindo a porta.</h1><p>Deze6, a nova barbearia do Vitor Alves. Role para entrar.</p></div></div>
+    <div class="fala" id="fora"><div><h1>Estamos abrindo a porta.</h1><p>Deze6, a nova barbearia do Vitor Alves.</p></div><button type="button" class="rola" id="rola"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg>Role para entrar</button></div>
     <div class="fala" id="dentro"><div><h2>Pode entrar.</h2><p>Toque na cadeira para agendar ou na estante para comprar.</p></div><a class="bt" href="#agenda">Agendar horário</a></div>
   </div>
 </section>
@@ -357,6 +367,8 @@ const mostra=i=>{srv=i;$('lista').querySelectorAll('button').forEach((b,n)=>b.se
 $('lista').onclick=e=>{const b=e.target.closest('button');if(b)mostra(+b.dataset.i)};
 $('lista').onpointerover=e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse')mostra(+b.dataset.i)};
 mostra(2);
+let sx=0,sy=0;$('fotos').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('fotos').addEventListener('touchend',e=>{const d=e.changedTouches[0],x=d.clientX-sx;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(d.clientY-sy)*1.3)mostra((srv+(x<0?1:-1)+S.length)%S.length)},{passive:true});
 
 /* galeria por estilo: 1ª foto é do Vitor, as outras são referências da Unsplash */
 const E=[
@@ -407,7 +419,7 @@ const desenha=()=>{
   const W=abre.firstElementChild.clientWidth,H=abre.firstElementChild.clientHeight,r=abre.getBoundingClientRect();
   const p=calmo?.5:pos;
   const cel=W/H<1.05, w=cel?Math.max(W*1.5,Math.min(H*.62*1.5,W*1.55)):Math.max(W,H*1.5), h=w/1.5;
-  const x0=(W-w)/2, y0=cel?H*.15:Math.min(0,(H-h)*.12);
+  const x0=(W-w)/2, y0=cel?Math.max(H*.27,H*.6-h*.62):Math.min(0,(H-h)*.12);
   const sobe=suave(lim((p-.04)/.46)), z=calmo?0:suave(lim((p-.42)/.46));
   const vw=w*V.w,vh=h*V.h, fim=cel?Math.max(W/vw,H*.66/vh):Math.max(W/vw,H/vh)*1.01;
   const k=1+(fim-1)*z, cx=(V.x+V.w/2)*w, cy=(V.y+V.h/2)*h;
@@ -426,6 +438,7 @@ addEventListener('resize',pede);
 const passo=t=>{const d=Math.min(50,t-ant)/2300;ant=t;pos=Math.min(1,pos+d);desenha();if(pos<1)requestAnimationFrame(passo)};
 const entra=()=>{if(!alvo){alvo=1;ant=performance.now();requestAnimationFrame(passo)}};
 const preso=()=>alvo&&pos<.86&&scrollY<5;
+$('rola').onclick=()=>calmo?$('cortes').scrollIntoView():entra();
 addEventListener('wheel',e=>{if(calmo||e.ctrlKey||document.querySelector('dialog[open]'))return;if(!alvo&&scrollY<5&&e.deltaY>0){e.preventDefault();entra()}else if(preso()&&e.deltaY>0)e.preventDefault()},{passive:false});
 let ty=0;abre.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 abre.addEventListener('touchmove',e=>{if(calmo||e.touches.length>1||!e.cancelable)return;const sobe=ty-e.touches[0].clientY;if(sobe>0&&!alvo&&scrollY<5){e.preventDefault();if(sobe>6)entra()}else if(sobe>0&&preso())e.preventDefault()},{passive:false});
