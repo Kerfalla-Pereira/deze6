@@ -85,8 +85,6 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spac
 .pal::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(var(--preto),transparent 16%),linear-gradient(90deg,rgba(10,9,9,.94) 18%,rgba(10,9,9,.62) 32%,transparent 46%)}
 #solto,.pal::after{z-index:2}
 .vitor .tx{z-index:3}
-.mexe{position:absolute;z-index:4;left:50%;bottom:9%;transform:translateX(-50%);min-height:44px;padding:0 18px;border:2px solid var(--amarelo);border-radius:22px;background:rgba(10,9,9,.9);color:#fff;font:800 14px Montserrat,system-ui,sans-serif;white-space:nowrap;transition:opacity .6s}
-.mexe[hidden]{display:none}.mexe.foi{opacity:0;pointer-events:none}
 .pal::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 76%,var(--preto))}
 #fundo,#cad{transform:scale(1.04);will-change:transform}
 #solto{transform-origin:74% 100%;transform:translateY(16px) scale(1.04);will-change:transform;filter:drop-shadow(0 0 26px rgba(0,0,0,.6))}
@@ -159,6 +157,7 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spac
 .esq li [aria-pressed=true] span{color:var(--amarelo)}
 .nota{margin-top:16px;font-size:14px;color:#b3aaa3}
 .dir{position:relative;overflow:hidden;min-height:420px;background:#15110f}
+.dir img[src*=r-ame1]{object-position:50% 6%!important}
 .dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.06);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .dir img.on{opacity:1;transform:none}
 .dir::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0909,transparent 26%),linear-gradient(transparent 45%,rgba(8,7,7,.94))}
@@ -236,8 +235,8 @@ footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
  .pal::before{background:linear-gradient(var(--preto),transparent 14%)}.pal{height:auto;min-height:0;aspect-ratio:78/92}.pal img{object-position:100% 0}
  .vitor .tx{position:static;padding:8px var(--g) 64px}
  .vitor .tx>*{max-width:none}
- .gal{overflow-x:auto;scroll-snap-type:x mandatory;height:118vw;max-height:620px;gap:8px;padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
- .gal button{flex:0 0 84%;scroll-snap-align:start}
+ .gal,.gal button{touch-action:pan-y pinch-zoom}.gal{overflow-x:auto;overflow-y:hidden;height:118vw;max-height:620px;gap:8px;padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
+ .gal button{flex:0 0 84%}
  .mini{gap:6px}.mini button{aspect-ratio:3/2}.mini [aria-pressed=true]::after{border-width:3px}
  .lj .s figcaption{flex-direction:column;align-items:flex-start;gap:0}.pl{font-size:14px}.pt[data-v=agenda] .pl{left:82%;top:30%}.pt.es,.pt[data-p]:not(.lo){display:none}.pt.lo{left:48.3%!important;top:44.5%!important;width:23.4%!important;height:24.2%!important}.pt.lo .pl{top:calc(100% + 24px)}.mini.l6 button{aspect-ratio:1}.lado .vl{margin:2px 0 10px;font-size:19px}.lado .op{margin-top:12px}
  .lado .bt,.dir .bt{width:100%}.lado .bt{margin-top:14px}
@@ -287,7 +286,7 @@ footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
 </section>
 
 <section class="vitor" id="vitor">
-  <div class="pal" id="pal"><img id="fundo" src="img/vitor-fundo.webp" alt="" loading="lazy"><img id="cad" src="img/cadeira.webp" alt="" loading="lazy"><img id="solto" src="img/vitor-solto.webp" alt="Vitor Alves de braços cruzados, com a máquina na mão e o moletom da Deze6" loading="lazy"><button type="button" class="mexe" id="mexe" hidden>Ativar movimento</button></div>
+  <div class="pal" id="pal"><img id="fundo" src="img/vitor-fundo.webp" alt="" loading="lazy"><img id="cad" src="img/cadeira.webp" alt="" loading="lazy"><img id="solto" src="img/vitor-solto.webp" alt="Vitor Alves de braços cruzados, com a máquina na mão e o moletom da Deze6" loading="lazy"></div>
   <div class="tx">
     <h2>Vitor Alves</h2>
     <p>Barbeiro e dono da Deze6. Do degradê ao freestyle, cada corte é feito com a atenção e a qualidade que você merece.</p>
@@ -359,7 +358,7 @@ const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion
 const S=[['Corte','Tesoura, máquina e acabamento',45],['Barba','Toalha quente e navalha',35],['Corte e barba','O pacote completo',70],['Freestyle','Desenho junto com o corte',60],['Platinado','Descoloração e matização',130],['Sobrancelha','Na navalha',15]];
 const rs=v=>'R$ '+v;
 /* serviços: a foto acompanha a escolha */
-const FS=['s-corte','s-barba','s-combo','corte-freestyle','corte-platinado','s-sobrancelha'];
+const FS=['r-ame1','s-barba','s-combo','corte-freestyle','corte-platinado','s-sobrancelha'];
 let srv=2;
 $('lista').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}">${s[0]}<span>${rs(s[2])}</span></button></li>`).join('');
 $('fotos').insertAdjacentHTML('afterbegin',FS.map(f=>`<img src="img/${f}.webp" alt="" loading="lazy">`).join(''));
@@ -455,24 +454,42 @@ if(!calmo){
     $('cad').style.transform=`translate(${x*6*a}px,${y*3*a}px) scale(1.04)`;$('fundo').style.transform=`translate(${-x*7*a}px,${-y*3*a}px) scale(1.04)`;requestAnimationFrame(gira)};
   if(mouse){$('vitor').addEventListener('pointermove',e=>{const r=pal.getBoundingClientRect();mx=lim((e.clientX-r.left)/r.width*2-1,-1,1);my=lim((e.clientY-r.top)/r.height*2-1,-1,1)});$('vitor').addEventListener('pointerleave',()=>mx=my=0)}
   if(!mouse&&'DeviceOrientationEvent'in window){
-    const av=$('mexe'),DO=DeviceOrientationEvent;let g0=null,b0=0;
+    const DO=DeviceOrientationEvent;let g0=null,b0=0;
     const le=e=>{if(e.gamma==null||e.beta==null)return;
       const gi=(screen.orientation?screen.orientation.angle:window.orientation||0),d=Math.abs(gi)===90||gi===270,q=gi===90?1:-1;
       const g=d?e.beta*q:e.gamma,b=d?-e.gamma*q:e.beta;
       if(g0===null||Math.abs(g-g0)>60||Math.abs(b-b0)>60){g0=g;b0=b}
       g0+=(g-g0)*.006;b0+=(b-b0)*.006; /* o centro acompanha o jeito de segurar */
       mx=lim((g-g0)/16,-1,1);my=lim((b-b0)/16,-1,1);
-      if(!sens){sens=true;av.textContent='Balance o celular';av.disabled=true;av.hidden=false}
-      if(ve&&Math.abs(mx)>.5)av.classList.add('foi')};
+      sens=true};
     addEventListener('deviceorientation',le);
-    /* iPhone só libera o sensor depois de um toque */
-    if(DO.requestPermission){setTimeout(()=>{if(!sens)av.hidden=false},1200);av.onclick=()=>DO.requestPermission().then(r=>{if(r==='granted'){removeEventListener('deviceorientation',le);addEventListener('deviceorientation',le);setTimeout(()=>{if(!sens)av.hidden=true},1500)}else av.hidden=true}).catch(()=>av.hidden=true)}
+    /* iPhone só libera o sensor depois de um toque: pede no primeiro toque com o Vitor na tela */
+    if(DO.requestPermission){const pd=()=>{if(sens)return fim();if(ve)DO.requestPermission().then(r=>{fim();if(r==='granted'){removeEventListener('deviceorientation',le);addEventListener('deviceorientation',le)}}).catch(()=>{})},fim=()=>{removeEventListener('touchend',pd);removeEventListener('click',pd)};addEventListener('touchend',pd);addEventListener('click',pd)}
   }
   new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!ve){ve=true;requestAnimationFrame(gira)}else ve=v}).observe(pal);
 }
 
 /* cortes: a passada revela cada foto quando o bloco entra na tela */
 if(!calmo){const g=$('gal');g.classList.add('pre');new IntersectionObserver(l=>{const v=l[0];if(v.intersectionRatio>.3){g.classList.remove('pre');g.classList.add('ver')}else if(!v.isIntersecting){g.classList.remove('ver');g.classList.add('pre')}},{threshold:[0,.3]}).observe(g)}
+
+/* cortes no celular: subir ou descer é sempre da página; só o gesto lateral passa as fotos */
+{const g=$('gal');let a=null;
+g.addEventListener('pointerdown',e=>{a=e.pointerType!=='mouse'&&e.isPrimary&&g.scrollWidth>g.clientWidth+4?{x:e.clientX,s:g.scrollLeft,t:e.timeStamp}:null});
+g.addEventListener('pointermove',e=>{if(a&&e.isPrimary&&Math.abs(e.clientX-a.x)>6)g.scrollLeft=a.s+a.x-e.clientX});
+const solta=e=>{if(!a||!e.isPrimary)return;const d=e.type==='pointerup'?a.x-e.clientX:0,w=g.children[1].offsetLeft-g.children[0].offsetLeft,i=Math.round(a.s/w),n=Math.abs(d)>w*.5||Math.abs(d)>30?Math.sign(d)*Math.max(1,Math.round(Math.abs(d)/w)):0;a=null;
+  if(Math.abs(g.scrollLeft-i*w)>1||n)g.scrollTo({left:lim(i+n,0,g.children.length-1)*w,behavior:calmo?'auto':'smooth'})};
+g.addEventListener('pointerup',solta);g.addEventListener('pointercancel',solta)}
+
+/* quando a rolagem para entre dois blocos, ela termina no bloco para onde a pessoa ia; dentro de um bloco alto é livre */
+if(!calmo){const B=[...document.querySelectorAll('main>section,footer')];let dedo=false,de=scrollY,id=0;
+const assenta=()=>{if(dedo||document.querySelector('dialog[open]'))return;
+  const H=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-H,dir=y-de;de=y;if(Math.abs(dir)<2||preso())return;
+  const P=B.map(b=>{const r=b.getBoundingClientRect(),c=getComputedStyle(b),i=b.id==='inicio'?0:Math.min(max,r.top+y-64-(parseFloat(c.scrollMarginTop)||0));const f=r.bottom+y-(parseFloat(c.paddingBottom)||0)+24-H;return[i,b.id==='inicio'||f-i<(innerWidth>860?H*.16:40)?i:Math.min(max,f)]}); /* sobra pequena não conta como bloco alto */
+  for(let k=0;k<P.length-1;k++){const a=P[k][1],b=P[k+1][0];if(y>a+2&&y<b-2){const perto=dir>0?y-a<24:b-y<24;scrollTo({top:(dir>0)!==perto?b:a,behavior:'smooth'});return}}};
+const marca=()=>{clearTimeout(id);id=setTimeout(assenta,140)};
+addEventListener('scroll',marca,{passive:true});
+addEventListener('touchstart',()=>{dedo=true;de=scrollY},{passive:true});
+for(const n of['touchend','touchcancel'])addEventListener(n,e=>{dedo=e.touches.length>0;marca()},{passive:true})}
 
 /* cor do moletom */
 document.querySelectorAll('.cor button').forEach(b=>b.onclick=()=>{
