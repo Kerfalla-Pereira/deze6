@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deze6 Barbearia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A nova barbearia do Vitor Alves. Entre, veja os cortes e agende.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deze6 Barbearia">
+<meta property="og:description" content="A nova barbearia do Vitor Alves. Entre, veja os cortes e agende.">
+<meta property="og:url" content="https://kerfalla-pereira.github.io/deze6/">
+<meta property="og:image" content="https://kerfalla-pereira.github.io/deze6/img/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE ocasião: inauguração de uma barbearia de bairro
+   IDEA a própria fachada: a porta de aço sobe e o cliente entra
+   PICTURE fachada à noite, porta que abre com a rolagem, salão por dentro
+   COLOUR preto da fachada em toda a página, luz azul e amarela do letreiro, marrom do uniforme na loja
+   TYPE Montserrat, a letra que já está em "BARBEARIA" na marca
+   LAYOUT fachada de ponta a ponta; no celular, letreiro inteiro em cima e texto embaixo */
+:root{color-scheme:dark;--preto:#0a0909;--azul:#2fa4f8;--amarelo:#ffd91c;--marrom:#3b231b;--claro:#f6f3f0;--g:max(5vw,20px);--e:clamp(88px,11vw,176px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--preto);color:var(--claro);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}
+h2{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.in{max-width:1240px;margin-inline:auto}
+.sec{padding:clamp(64px,9vw,128px) var(--g)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:6px;background:var(--amarelo);color:#14110a;font:800 16px Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.bt:hover{background:#fff}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 var(--g);background:var(--preto);transform:translateY(-100%);transition:transform .35s}
+.top.on{transform:none}
+.top img{height:46px;width:auto;mix-blend-mode:lighten}
+.top nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{color:var(--amarelo)}
+.top .bt{min-height:44px;padding:0 18px;font-size:15px}
+.top nav .bt:hover{color:#14110a}
+
+.abre{height:150vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050404}
+.cena{position:absolute;left:0;top:0;transform-origin:0 0}
+.cena>img{width:100%;height:100%;max-width:none}
+.vao{position:absolute;left:28.516%;top:40.625%;width:43.49%;height:43.555%;overflow:hidden;background:#000}
+.vao img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.vao::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 2vw #000;opacity:var(--s,1);pointer-events:none}
+.sombra{position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,rgba(5,4,4,.9));pointer-events:none}
+.fala{position:absolute;left:var(--g);right:var(--g);bottom:clamp(28px,6vh,60px);display:flex;align-items:end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.fala h1,.fala h2{font-weight:800;font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.fala p{margin-top:12px;font-size:clamp(16px,1.3vw,19px);max-width:34em}
+#dentro{opacity:0;visibility:hidden}
+.fala{pointer-events:none}.fala .bt{pointer-events:auto}
+.pts{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
+.pts.on{opacity:1;visibility:visible}
+.pt{position:absolute;border:0;padding:0;background:none;color:#14110a;cursor:pointer;font:800 15px/1.2 Montserrat,system-ui,sans-serif}
+.pt::before{content:"";position:absolute;inset:-8%;opacity:0;transition:opacity .3s;background:radial-gradient(closest-side,rgba(255,205,95,.5),rgba(255,190,70,.22) 60%,transparent);mix-blend-mode:screen}
+.pt:hover::before,.pt:focus-visible::before{opacity:1}
+.pt.lo::before{display:none}
+.pt[data-v=agenda] .pl{top:17%;left:62%}
+.pl{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;min-height:40px;padding:0 15px 0 13px;border-radius:20px;background:rgba(10,9,9,.86);color:#fff;white-space:nowrap;transition:background .2s,color .2s}
+.pl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--amarelo);animation:pulsa 1.8s infinite}
+.pt:hover .pl{background:var(--amarelo);color:#14110a}.pt:hover .pl::before{background:#14110a}
+.pt .tt{position:absolute;z-index:2;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,6px);padding:8px 13px;border-radius:6px;background:var(--amarelo);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.pt:hover,.pt:focus-visible{z-index:3}
+.pt:hover .tt,.pt:focus-visible .tt{opacity:1;transform:translate(-50%,0)}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(255,217,28,.7)}70%,100%{box-shadow:0 0 0 12px rgba(255,217,28,0)}}
+
+.vitor{position:relative;background:var(--preto);overflow:hidden}
+.pal{position:relative;overflow:hidden;height:min(100vh,66.7vw);min-height:600px}
+.pal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 20%}
+.pal::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(var(--preto),transparent 16%),linear-gradient(90deg,rgba(10,9,9,.94) 18%,rgba(10,9,9,.62) 32%,transparent 46%)}
+#solto,.pal::after{z-index:2}
+.vitor .tx{z-index:3}
+.pal::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 76%,var(--preto))}
+#fundo,#cad{transform:scale(1.04);will-change:transform}
+#solto{transform-origin:74% 100%;transform:translateY(16px) scale(1.04);will-change:transform;filter:drop-shadow(0 0 26px rgba(0,0,0,.6))}
+.vitor .tx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--g)}
+.vitor .tx>*{max-width:min(400px,28vw)}
+.vitor h2{font-size:clamp(44px,6.4vw,92px)}
+.vitor p{margin-top:20px;font-size:clamp(16px,1.35vw,19px)}
+.vitor .lk{margin-top:24px;font-weight:800;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--azul);align-self:flex-start;padding:8px 0}
+
+.cab{display:flex;align-items:end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
+.cab p{max-width:30em}
+.top::after{content:"";position:absolute;left:0;bottom:-4px;height:4px;width:100%;transform-origin:0 0;clip-path:inset(0 calc(100% - var(--pg,0%)) 0 0);background:repeating-linear-gradient(115deg,#1f6fe0 0 12px,#fff 12px 24px,#e0302b 24px 36px,#fff 36px 48px)}
+
+.cortes{padding:var(--e) 0;scroll-margin-top:calc(60px - var(--e))}
+.cortes .cab{padding-inline:var(--g);max-width:calc(1240px + var(--g)*2);margin-inline:auto}
+.gal{display:flex;gap:3px;height:clamp(420px,calc(100vh - 290px),760px)}
+.gal button{position:relative;flex:1 1 0;overflow:hidden;border:0;padding:0;margin:0;background:#0a0909;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.gal button:focus-visible{outline-offset:-5px}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gal button::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,7,7,.94) 78%)}
+.gal div{position:absolute;z-index:1;left:clamp(20px,2.4vw,36px);right:20px;bottom:clamp(22px,3vw,38px)}
+.gal b{display:block;font-weight:800;font-size:clamp(26px,3vw,44px);line-height:1.05;letter-spacing:-.03em}
+.gal i{display:block;font-style:normal;margin-top:6px}
+.gal u{display:inline-block;margin-top:16px;font-weight:800;font-size:15px;text-decoration:underline;text-decoration-color:var(--amarelo);text-decoration-thickness:3px;text-underline-offset:7px}
+@media(hover:hover){.gal button:hover{flex-grow:1.35}.gal button:hover img{transform:scale(1.04)}}
+
+.gal.pre button{clip-path:inset(0 0 100% 0)}
+.gal.ver button{animation:passa 1.15s cubic-bezier(.55,.1,.25,1) both;animation-delay:calc(var(--n)*.28s)}
+.gal.ver button::before{content:"";position:absolute;z-index:2;left:0;right:0;height:10px;background:repeating-linear-gradient(115deg,#1f6fe0 0 14px,#fff 14px 28px,#e0302b 28px 42px,#fff 42px 56px);animation:fio 1.15s cubic-bezier(.55,.1,.25,1) both;animation-delay:calc(var(--n)*.28s)}
+.gal.ver img{animation:chega 1.9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*.28s)}
+.gal.ver div{animation:sobe .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n)*.28s + .85s)}
+@keyframes passa{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes fio{from{top:-10px}to{top:100%}}
+@keyframes chega{from{transform:scale(1.22)}}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}}
+
+.ref{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0909;color:var(--claro);overflow:auto}
+.ref::backdrop{background:#0a0909}
+.ref .cx{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding:20px var(--g) 28px;gap:20px}
+.ref header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.abas{display:flex;gap:clamp(16px,2.4vw,34px)}
+.abas button{border:0;background:none;color:#b3aaa3;font:800 clamp(17px,1.9vw,25px) Montserrat,system-ui,sans-serif;letter-spacing:-.02em;padding:10px 0;cursor:pointer;border-bottom:3px solid transparent}
+.abas button[aria-pressed=true]{color:#fff;border-color:var(--amarelo)}
+.fx{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#26211e;cursor:pointer;display:grid;place-items:center}
+.fx:hover{background:#413833}
+.fx svg{width:18px;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.ref main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);max-width:1240px;width:100%;margin-inline:auto;align-items:center}
+.gde{position:relative;height:min(78vh,760px);overflow:hidden;background:#15110f}
+.gde img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.gde p{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 16px;background:linear-gradient(transparent,rgba(8,7,7,.9));font-weight:800;font-size:17px;line-height:1.35}
+.gde small{display:block;font-size:13px;font-weight:500}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini button{position:relative;padding:0;border:0;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#15110f}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.62;transition:opacity .25s}
+.mini button:hover img,.mini [aria-pressed=true] img{opacity:1}
+.mini [aria-pressed=true]::after{content:"";position:absolute;inset:0;border:4px solid var(--amarelo)}
+.lado .bt{margin-top:22px}
+
+.preco{margin-block:var(--e);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 64px),900px);background:var(--preto)}
+.esq{display:flex;flex-direction:column;justify-content:center;padding:clamp(64px,7vw,104px) clamp(24px,5vw,80px) clamp(64px,7vw,104px) max(var(--g),calc((100vw - 1240px)/2))}
+.esq ul{margin-top:clamp(22px,3vw,38px)}
+.esq li{list-style:none;border-top:1px solid #3a332f}
+.esq li:last-child{border-bottom:1px solid #3a332f}
+.esq li button{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:8px 0;border:0;background:none;color:#b3aaa3;text-align:left;font:800 clamp(21px,2.1vw,30px)/1.15 Montserrat,system-ui,sans-serif;letter-spacing:-.025em;cursor:pointer;transition:color .25s,padding .35s cubic-bezier(.2,.7,.2,1)}
+.esq li button::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:6px;transform:scaleY(0);transition:transform .35s;background:repeating-linear-gradient(145deg,#1f6fe0 0 6px,#fff 6px 12px,#e0302b 12px 18px,#fff 18px 24px)}
+.esq li button:hover{color:#fff}
+.esq li [aria-pressed=true]{color:#fff;padding-left:24px}
+.esq li [aria-pressed=true]::before{transform:none}
+.esq li span{white-space:nowrap}
+.esq li [aria-pressed=true] span{color:var(--amarelo)}
+.nota{margin-top:16px;font-size:14px;color:#b3aaa3}
+.dir{position:relative;overflow:hidden;min-height:420px;background:#15110f}
+.dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.06);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dir img.on{opacity:1;transform:none}
+.dir::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0909,transparent 26%),linear-gradient(transparent 45%,rgba(8,7,7,.94))}
+.dir div{position:absolute;z-index:1;left:clamp(24px,4vw,64px);right:max(var(--g),24px);bottom:clamp(28px,5vw,60px);display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.dir p{font-size:18px;line-height:1.4;max-width:17em}
+
+.loja{background:linear-gradient(var(--preto),var(--marrom) 14%,var(--marrom) 84%,var(--preto));padding-bottom:var(--e)}
+.lj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.lj figure{position:relative;display:flex;flex-direction:column;background:#2a1812}
+.lj .q{flex:1;overflow:hidden}
+.lj .q img{width:100%;height:100%;object-fit:cover}
+.lj figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 18px;font-weight:800;font-size:18px;line-height:1.25}
+.m{grid-column:span 8}.m .q{aspect-ratio:3/2}
+.c{grid-column:span 4}.c .q{position:relative}.c .q img{position:absolute;inset:0;object-position:50% 30%}
+.t{grid-column:span 12}.t .q{aspect-ratio:2}.t .q img{object-position:50% 43%}
+.s{grid-column:span 3}.s .q{aspect-ratio:1;flex:none}
+.lj [data-p] .q{cursor:pointer}.lj .q img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.lj [data-p]:hover .q img{transform:scale(1.03)}}
+.cp{border:0;background:none;color:inherit;min-height:44px;padding:0;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:var(--amarelo);text-decoration-thickness:3px;text-underline-offset:7px;white-space:nowrap}
+.lj .cor{margin-left:auto}
+.lado h3{font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.lado .vl{margin:8px 0 20px;font-size:22px;font-weight:800;color:var(--amarelo)}
+.lado .op{margin-top:18px}.lado .op span{min-width:52px;justify-content:center}
+.mini.l6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cor{display:flex;gap:4px}
+.cor button{width:44px;height:44px;border:0;background:none;padding:8px;cursor:pointer}
+.cor i{display:block;width:28px;height:28px;border-radius:50%;border:2px solid #8d776e}
+.cor [aria-pressed=true] i{border-color:var(--amarelo);box-shadow:0 0 0 3px #2a1812,0 0 0 5px var(--amarelo)}
+
+.agenda{position:relative;isolation:isolate;overflow:hidden;background:var(--preto)}
+.agenda::before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#0a0909,rgba(10,9,9,.74) 30%,rgba(10,9,9,.8) 70%,#0a0909),url(img/interior.webp) 50% 40%/cover;filter:blur(7px)}
+.agenda .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center}
+.agenda fieldset{border:0;margin-top:28px}
+.agenda legend{font-weight:800;font-size:18px;padding:0;margin-bottom:12px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{position:relative;cursor:pointer}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #857a73;border-radius:6px;background:rgba(10,9,9,.62);font-weight:600;white-space:nowrap;transition:background .2s}
+.op label:hover span{background:#3a332f}
+.op input:checked+span{background:var(--amarelo);border-color:var(--amarelo);color:#14110a;font-weight:800}
+.op input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
+.res{background:var(--amarelo);color:#14110a;padding:clamp(24px,3vw,38px);border-radius:8px}
+.res h3{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.res dl{margin:20px 0 24px}
+.res dl div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:13px 0;border-top:1px solid #a88d05}
+.res dl div[hidden]{display:none}
+.res dd{font-weight:800;text-align:right}
+.res dd img{width:64px;height:64px;object-fit:cover;object-position:50% 20%;border-radius:4px}
+.res .bt{width:100%;background:#14110a;color:#fff}
+.res .bt:hover{background:#3b231b}
+.res p{margin-top:14px;font-size:14px}
+
+footer{padding:clamp(48px,6vw,80px) var(--g) 36px;background:var(--preto)}
+.pe{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:32px 40px;align-items:start}
+.pe img{width:220px;height:auto;mix-blend-mode:lighten;margin-left:-16px}
+.pe h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.pe a{text-underline-offset:4px;display:inline-block;padding:4px 0}
+.aviso{margin-top:44px;padding-top:20px;border-top:1px solid #35302d;font-size:14px;color:#bdb5ae}
+
+@media(max-width:860px){
+ .top nav a:not(.bt){display:none}
+ .preco,.agenda .in{grid-template-columns:minmax(0,1fr)}
+ .preco{min-height:0}.esq{padding:48px var(--g) 12px}.dir{order:2;min-height:0;aspect-ratio:1;max-height:640px;width:100%}.dir::after{background:linear-gradient(var(--preto),transparent 18%,transparent 45%,rgba(8,7,7,.94))}.dir div{left:var(--g);right:var(--g)}.esq li button{min-height:52px}.esq ul{margin-top:16px}
+ .ref main{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}.gde{height:min(48vh,120vw)}.ref .cx{padding-block:10px 22px;gap:12px}
+ .m,.c{grid-column:span 12}.c .q{aspect-ratio:1}.s{grid-column:span 6}.s figcaption{font-size:16px;padding:12px 14px}.t .q{aspect-ratio:3/2}
+}
+@media(max-width:700px){
+ .fala .bt{width:100%}
+ .pal::before{background:linear-gradient(var(--preto),transparent 14%)}.pal{height:auto;min-height:0;aspect-ratio:78/92}.pal img{object-position:100% 0}
+ .vitor .tx{position:static;padding:8px var(--g) 64px}
+ .vitor .tx>*{max-width:none}
+ .gal{overflow-x:auto;scroll-snap-type:x mandatory;height:118vw;max-height:620px;gap:8px;padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
+ .gal button{flex:0 0 84%;scroll-snap-align:start}
+ .mini{gap:6px}.mini button{aspect-ratio:3/2}.mini [aria-pressed=true]::after{border-width:3px}
+ .lj .s figcaption{flex-direction:column;align-items:flex-start;gap:0}.pl{font-size:14px}.pt[data-v=agenda] .pl{left:82%;top:30%}.pt.es,.pt[data-p]:not(.lo){display:none}.pt.lo{left:48.3%!important;top:44.5%!important;width:23.4%!important;height:24.2%!important}.pt.lo .pl{top:calc(100% + 24px)}.mini.l6 button{aspect-ratio:1}.lado .vl{margin:2px 0 10px;font-size:19px}.lado .op{margin-top:12px}
+ .lado .bt,.dir .bt{width:100%}.lado .bt{margin-top:14px}
+ .pe{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.abre{height:100vh;height:100svh}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a href="#inicio" aria-label="Deze6 Barbearia, início"><img src="img/logo.webp" alt="Deze6 Barbearia" width="560" height="260"></a>
+  <nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#vitor">Vitor</a><a href="#precos">Preços</a><a href="#loja">Loja</a><a class="bt" href="#agenda">Agendar</a></nav>
+</header>
+
+<main>
+<section class="abre" id="inicio">
+  <div class="palco">
+    <div class="cena" id="cena">
+      <img src="img/fachada.webp" alt="Fachada da Deze6 Barbearia à noite, com o letreiro aceso" width="1536" height="1024">
+      <div class="vao" id="vao"><img src="img/interior.webp" alt="Salão da Deze6 com cadeiras de couro preto e espelhos iluminados"><img id="porta" src="img/porta.webp" alt=""><div class="pts" id="pts">
+        <button type="button" class="pt gr" data-v="agenda" style="left:21.48%;top:47.85%;width:21.48%;height:39.06%" aria-label="Agendar horário na cadeira"><span class="pl">Agendar horário</span></button>
+        <button type="button" class="pt gr es" data-v="cortes" style="left:10.42%;top:16.60%;width:9.11%;height:35.16%" aria-label="Ver os cortes"><span class="pl">Ver cortes</span></button>
+        <button type="button" class="pt es bc" data-p="pomada" style="left:20.96%;top:43.46%;width:13.02%;height:9.28%"></button>
+        <button type="button" class="pt lo" data-p="camisetas" style="left:53.39%;top:69.14%;width:13.35%;height:4.30%" aria-label="Comprar na estante"><span class="pl">Comprar na estante</span></button>
+        <button type="button" class="pt " data-p="shampoo" style="left:49.49%;top:46.58%;width:6.08%;height:6.12%"></button>
+        <button type="button" class="pt " data-p="spray" style="left:56.07%;top:46.58%;width:5.08%;height:6.12%"></button>
+        <button type="button" class="pt " data-p="oleo" style="left:61.40%;top:48.08%;width:9.00%;height:4.62%"></button>
+        <button type="button" class="pt " data-p="pomada" style="left:49.57%;top:55.57%;width:10.66%;height:3.62%"></button>
+        <button type="button" class="pt " data-p="caneca" style="left:60.90%;top:55.57%;width:10.00%;height:3.62%"></button>
+        <button type="button" class="pt " data-p="camisetas" style="left:49.32%;top:61.32%;width:14.49%;height:5.25%"></button>
+        <button type="button" class="pt " data-p="bone" style="left:63.98%;top:62.07%;width:6.66%;height:4.50%"></button>
+      </div></div>
+    </div>
+    <div class="sombra"></div>
+    <div class="fala" id="fora"><div><h1>Estamos abrindo a porta.</h1><p>Deze6, a nova barbearia do Vitor Alves. Role para entrar.</p></div></div>
+    <div class="fala" id="dentro"><div><h2>Pode entrar.</h2><p>Toque na cadeira para agendar ou na estante para comprar.</p></div><a class="bt" href="#agenda">Agendar horário</a></div>
+  </div>
+</section>
+
+<section class="cortes" id="cortes">
+  <div class="cab"><h2>Saiu da cadeira assim</h2><p>Cortes feitos pelo Vitor. Toque num deles para ver mais ideias no mesmo estilo.</p></div>
+  <div class="gal" id="gal">
+    <button type="button" data-e="0" style="--n:0"><img src="img/corte-platinado.webp" alt="Cabelo platinado com degradê na lateral"><div><b>Platinado</b><i>com degradê</i><u>Ver o estilo</u></div></button>
+    <button type="button" data-e="1" style="--n:1"><img src="img/corte-freestyle.webp" alt="Desenho de ondas na lateral do cabelo"><div><b>Freestyle</b><i>desenho na lateral</i><u>Ver o estilo</u></div></button>
+    <button type="button" data-e="2" style="--n:2"><img src="img/corte-americano.webp" alt="Cabelo cacheado com desenho na nuca"><div><b>Americano</b><i>cachos e nuca desenhada</i><u>Ver o estilo</u></div></button>
+  </div>
+</section>
+
+<section class="vitor" id="vitor">
+  <div class="pal" id="pal"><img id="fundo" src="img/vitor-fundo.webp" alt="" loading="lazy"><img id="cad" src="img/cadeira.webp" alt="" loading="lazy"><img id="solto" src="img/vitor-solto.webp" alt="Vitor Alves de braços cruzados, com a máquina na mão e o moletom da Deze6" loading="lazy"></div>
+  <div class="tx">
+    <h2>Vitor Alves</h2>
+    <p>Barbeiro e dono da Deze6. Do degradê ao freestyle, cada corte é feito com a atenção e a qualidade que você merece.</p>
+    <a class="lk" href="https://www.instagram.com/vitor16_barber/" target="_blank" rel="noopener">@vitor16_barber</a>
+  </div>
+</section>
+
+<section class="preco" id="precos">
+  <div class="esq"><h2>Escolha o serviço</h2><ul id="lista"></ul><p class="nota">Preços de exemplo. O Vitor define os valores finais.</p></div>
+  <div class="dir" id="fotos"><div><p id="s-d"></p><button class="bt" type="button" id="s-b"></button></div></div>
+</section>
+
+<section class="sec loja" id="loja"><div class="in">
+  <div class="cab"><h2>Leve a Deze6 com você</h2><p>À venda no balcão.</p></div>
+  <div class="lj">
+    <figure class="m" data-p="camisetas"><div class="q"><img src="img/camisetas.webp" alt="Três camisetas Deze6 na arara: preta, off-white e marrom" loading="lazy"></div><figcaption>Camisetas oversized</figcaption></figure>
+    <figure class="c" data-p="jaqueta"><div class="q"><img src="img/jaqueta.webp" alt="Jaqueta preta com a marca Deze6 nas costas" loading="lazy"></div><figcaption>Jaqueta corta-vento</figcaption></figure>
+    <figure class="s" data-p="bone"><div class="q"><img src="img/bone.webp" alt="Boné preto com a marca Deze6" loading="lazy"></div><figcaption>Boné</figcaption></figure>
+    <figure class="s" data-p="ecobag"><div class="q"><img src="img/ecobag.webp" alt="Ecobag preta com a marca Deze6" loading="lazy"></div><figcaption>Ecobag</figcaption></figure>
+    <figure class="s" data-p="pomada"><div class="q"><img src="img/pomada.webp" alt="Pote preto da pomada Deze6 efeito mate" loading="lazy"></div><figcaption>Pomada mate</figcaption></figure>
+    <figure class="s"><div class="q"><img src="img/bala.webp" alt="Bala com embalagem preta da Deze6" loading="lazy"></div><figcaption>Bala da casa</figcaption></figure>
+    <figure class="c" data-p="conjunto"><div class="q"><img src="img/conjunto.webp" alt="Camiseta e bermuda cargo marrons com a marca Deze6" loading="lazy"></div><figcaption>Camiseta e bermuda cargo</figcaption></figure>
+    <figure class="m" data-p="moletom"><div class="q"><img id="mol" src="img/moletom-preto.webp" alt="Moletom Deze6 preto, frente e costas" loading="lazy"></div><figcaption>Moletom Deze6
+      <span class="cor"><button type="button" data-c="preto" aria-pressed="true" aria-label="Ver em preto"><i style="background:#0c0b0b"></i></button><button type="button" data-c="marrom" aria-pressed="false" aria-label="Ver em marrom"><i style="background:#5a3527"></i></button></span></figcaption></figure>
+    <figure class="t" data-p="shampoo"><div class="q"><img src="img/prateleira.webp" alt="Prateleira com pomadas, óleo para barba, shampoo, spray e caneca da Deze6" loading="lazy"></div><figcaption>Pomada, óleo, shampoo, spray e caneca</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec agenda" id="agenda"><div class="in">
+  <form id="form">
+    <h2>Guarde sua cadeira</h2>
+    <fieldset><legend>Serviço</legend><div class="op" id="o-s"></div></fieldset>
+    <fieldset><legend>Dia</legend><div class="op" id="o-d"></div></fieldset>
+    <fieldset><legend>Horário</legend><div class="op" id="o-h"></div></fieldset>
+  </form>
+  <div class="res" aria-live="polite">
+    <h3 id="r-t">Seu horário</h3>
+    <dl><div id="r-r" hidden><dt>Referência</dt><dd><img id="r-i" alt=""></dd></div><div><dt>Serviço</dt><dd id="r-s"></dd></div><div><dt>Dia</dt><dd id="r-d"></dd></div><div><dt>Horário</dt><dd id="r-h"></dd></div><div><dt>Valor</dt><dd id="r-v"></dd></div></dl>
+    <button class="bt" type="submit" form="form" id="r-b">Confirmar horário</button>
+    <p id="r-p">Demonstração: nenhum horário é reservado de verdade.</p>
+  </div>
+</div></section>
+</main>
+
+<dialog class="ref" id="ref" aria-label="Referências de corte"><div class="cx">
+  <header><div class="abas" id="abas"></div><button class="fx" type="button" id="fx" aria-label="Fechar"><svg viewBox="0 0 18 18" fill="none"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header>
+  <main><div class="gde"><img id="g-i" alt=""><p><span id="g-t"></span><small id="g-c"></small></p></div>
+  <div class="lado"><div class="mini" id="mini"></div><button class="bt" type="button" id="quero">Quero nesse estilo</button></div></main>
+</div></dialog>
+
+<dialog class="ref" id="venda" aria-label="Produtos Deze6"><div class="cx">
+  <header><div class="abas" id="v-a"></div><button class="fx" type="button" id="v-x" aria-label="Fechar"><svg viewBox="0 0 18 18" fill="none"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header>
+  <main><div class="gde"><img id="v-i" alt=""></div>
+  <div class="lado"><h3 id="v-n"></h3><p class="vl" id="v-v"></p><div class="mini l6" id="v-m"></div><div class="op" id="v-t"></div><button class="bt" type="button" id="v-b">Comprar</button><p class="nota" id="v-p" aria-live="polite"></p></div></main>
+</div></dialog>
+
+<footer><div class="in">
+  <div class="pe">
+    <img src="img/logo.webp" alt="Deze6 Barbearia" width="560" height="260">
+    <div><h3>Horário</h3><p>Terça a sábado<br>9h às 19h</p></div>
+    <div><h3>Contato</h3><a href="https://www.instagram.com/vitor16_barber/" target="_blank" rel="noopener">Instagram do Vitor</a></div>
+  </div>
+  <p class="aviso">Prévia do site. Fachada, salão, retrato do Vitor, produtos e as fotos de barba e sobrancelha são imagens simuladas; preços e horários são exemplos. Os três cortes em destaque são do Vitor, com o fundo tratado; as outras fotos de cortes e serviços são referências da Unsplash.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=[['Corte','Tesoura, máquina e acabamento',45],['Barba','Toalha quente e navalha',35],['Corte e barba','O pacote completo',70],['Freestyle','Desenho junto com o corte',60],['Platinado','Descoloração e matização',130],['Sobrancelha','Na navalha',15]];
+const rs=v=>'R$ '+v;
+/* serviços: a foto acompanha a escolha */
+const FS=['s-corte','s-barba','s-combo','corte-freestyle','corte-platinado','s-sobrancelha'];
+let srv=2;
+$('lista').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}">${s[0]}<span>${rs(s[2])}</span></button></li>`).join('');
+$('fotos').insertAdjacentHTML('afterbegin',FS.map(f=>`<img src="img/${f}.webp" alt="" loading="lazy">`).join(''));
+const mostra=i=>{srv=i;$('lista').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('fotos').querySelectorAll('img').forEach((m,n)=>m.classList.toggle('on',n===i));$('s-d').textContent=S[i][1];$('s-b').textContent='Agendar '+S[i][0].toLowerCase()};
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)mostra(+b.dataset.i)};
+$('lista').onpointerover=e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse')mostra(+b.dataset.i)};
+mostra(2);
+
+/* galeria por estilo: 1ª foto é do Vitor, as outras são referências da Unsplash */
+const E=[
+ {n:'Platinado',s:4,f:[['corte-platinado',''],['r-pla1','ricaros'],['r-pla2','taylorjamesphotos'],['r-pla3','numaninsari'],['r-pla4','loiskorede'],['r-pla5','romanbilik']]},
+ {n:'Freestyle',s:3,f:[['corte-freestyle',''],['r-fre1','ammy_1'],['r-fre2','marlonalvesphoto'],['r-fre3','bangscreative'],['r-fre4','babigraf'],['r-fre5','itsmeoswaldo']]},
+ {n:'Americano',s:0,f:[['corte-americano',''],['r-ame1','azimronnie'],['r-ame2','hardeepjpg'],['r-ame3','imanavsarao'],['r-ame4','teodorapopaphotographer'],['r-ame5','learnyourstyle']]}];
+let est=0,ft=0,escolha=null;
+$('abas').innerHTML=E.map((e,i)=>`<button type="button" data-e="${i}">${e.n}</button>`).join('');
+const foto=i=>{const f=E[est].f[i];ft=i;$('g-i').src=`img/${f[0]}.webp`;$('g-i').alt=`${E[est].n}, foto ${i+1} de 6`;$('g-t').textContent=f[1]?'Referência de estilo':'Feito pelo Vitor';$('g-c').textContent=f[1]?`Foto: @${f[1]} / Unsplash`:'';$('mini').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
+const estilo=i=>{est=i;$('abas').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('mini').innerHTML=E[i].f.map((f,n)=>`<button type="button" data-f="${n}" aria-label="${E[i].n}, foto ${n+1}"><img src="img/${f[0]}.webp" alt=""></button>`).join('');foto(0)};
+const trava=v=>document.documentElement.style.overflow=v?'hidden':'';
+$('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;estilo(+b.dataset.e);$('ref').showModal();$('ref').scrollTop=0;trava(1)};
+$('abas').onclick=e=>{const b=e.target.closest('button');if(b)estilo(+b.dataset.e)};
+$('mini').onclick=e=>{const b=e.target.closest('button');if(b)foto(+b.dataset.f)};
+$('fx').onclick=()=>$('ref').close();
+$('ref').onclose=()=>trava(0);
+$('ref').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();foto((ft+d+6)%6)}};
+
+
+/* loja: tocar num item da estante, da bancada ou da vitrine abre o produto */
+const G=[['Para vestir',[['camisetas','Camiseta oversized',89],['moletom','Moletom Deze6',179,'moletom-preto'],['conjunto','Camiseta e bermuda cargo',199],['jaqueta','Jaqueta corta-vento',219],['bone','Boné',79],['ecobag','Ecobag',49]]],
+ ['Cabelo e barba',[['pomada','Pomada mate',45],['oleo','Óleo para barba',39],['shampoo','Shampoo',42],['spray','Spray fixador',38],['caneca','Caneca',35]]]];
+const acha=id=>{for(let g=0;g<G.length;g++){const i=G[g][1].findIndex(p=>p[0]===id);if(i>=0)return[g,i]}};
+const arq=p=>`img/${p[3]||p[0]}.webp`,tam=p=>['camisetas','moletom','conjunto','jaqueta'].includes(p[0]);
+let vg=0,vi=0;
+$('v-a').innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}">${g[0]}</button>`).join('');
+const produto=(g,i)=>{vg=g;vi=i;const l=G[g][1],p=l[i];
+  $('v-a').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===g));
+  $('v-m').innerHTML=l.map((q,n)=>`<button type="button" data-n="${n}" aria-label="${q[1]}" aria-pressed="${n===i}"><img src="${arq(q)}" alt=""></button>`).join('');
+  $('v-i').src=arq(p);$('v-i').alt=p[1];$('v-n').textContent=p[1];$('v-v').textContent=rs(p[2]);
+  $('v-t').innerHTML=tam(p)?['P','M','G','GG'].map((z,n)=>`<label><input type="radio" name="tam" value="${z}"${n===1?' checked':''}><span>${z}</span></label>`).join(''):'';
+  $('v-b').textContent='Comprar';$('v-p').textContent='Preço de exemplo. Retirada no balcão.'};
+const vende=id=>{produto(...acha(id));$('venda').showModal();$('venda').scrollTop=0;trava(1)};
+$('v-a').onclick=e=>{const b=e.target.closest('button');if(b)produto(+b.dataset.g,0)};
+$('v-m').onclick=e=>{const b=e.target.closest('button');if(b){produto(vg,+b.dataset.n);$('v-m').children[vi].focus({preventScroll:true})}};
+$('v-b').onclick=()=>{$('v-b').textContent='Pedido simulado!';$('v-p').textContent='No site final, o pedido vai para o Vitor. Aqui nada foi comprado.'};
+$('v-x').onclick=()=>$('venda').close();$('venda').onclose=()=>trava(0);
+$('venda').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target.name!=='tam'){e.preventDefault();const n=G[vg][1].length;produto(vg,(vi+d+n)%n)}};
+$('pts').querySelectorAll('[data-p]:not(.lo)').forEach(b=>{const[g,i]=acha(b.dataset.p),p=G[g][1][i];b.setAttribute('aria-label','Comprar '+p[1]);b.innerHTML=`<span class="tt">${p[1]}, ${rs(p[2])}</span>`});
+$('pts').onclick=e=>{const b=e.target.closest('.pt');if(!b)return;if(b.dataset.p)vende(b.dataset.p);else $(b.dataset.v).scrollIntoView()};
+document.querySelectorAll('.lj [data-p]').forEach(c=>{c.querySelector('figcaption').insertAdjacentHTML('beforeend','<button type="button" class="cp">Comprar</button>');c.querySelector('.cp').onclick=c.querySelector('.q').onclick=()=>vende(c.dataset.p)});
+
+/* porta de aço: 0 fechada, sobe, depois a câmera entra no salão */
+const abre=$('inicio'),cena=$('cena'),lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=t=>t*t*(3-2*t);
+const V={x:.28516,y:.40625,w:.4349,h:.43555};
+let pos=0,alvo=0,ant=0,trv=0,saiu=false;
+const desenha=()=>{
+  const W=abre.firstElementChild.clientWidth,H=abre.firstElementChild.clientHeight,r=abre.getBoundingClientRect();
+  const p=calmo?.5:pos;
+  const cel=W/H<1.05, w=cel?Math.max(W*1.5,Math.min(H*.62*1.5,W*1.55)):Math.max(W,H*1.5), h=w/1.5;
+  const x0=(W-w)/2, y0=cel?H*.15:Math.min(0,(H-h)*.12);
+  const sobe=suave(lim((p-.04)/.46)), z=calmo?0:suave(lim((p-.42)/.46));
+  const vw=w*V.w,vh=h*V.h, fim=cel?Math.max(W/vw,H*.66/vh):Math.max(W/vw,H/vh)*1.01;
+  const k=1+(fim-1)*z, cx=(V.x+V.w/2)*w, cy=(V.y+V.h/2)*h;
+  const ax=x0+cx+(W/2-x0-cx)*z, ay=y0+cy+((cel?H*.36:H/2)-y0-cy)*z;
+  cena.style.width=w*fim+'px';cena.style.height=h*fim+'px'; /* monta no tamanho final e só reduz: o salão não borra */
+  cena.style.transform=`translate(${ax-cx*k}px,${ay-cy*k}px) scale(${k/fim})`;
+  $('porta').style.transform=`translateY(${-sobe*101}%)`;
+  $('vao').style.setProperty('--s',1-z);
+  const f=$('fora'),d=$('dentro'),of=calmo?1:1-lim((p-(cel?.42:.06))/.12),od=calmo?0:lim((p-.72)/.14);
+  document.querySelector('.sombra').style.height=52-(cel?0:20)*z+'%';document.querySelector('.sombra').style.opacity=Math.max(of,od);f.style.opacity=of;f.style.visibility=of?'visible':'hidden';d.style.opacity=od;d.style.visibility=od?'visible':'hidden';$('pts').classList.toggle('on',od>.9);
+  $('top').style.setProperty('--pg',100*scrollY/Math.max(1,document.documentElement.scrollHeight-H)+'%');$('top').classList.toggle('on',r.bottom<H*1.02+2||calmo&&scrollY>80);
+};
+let q=0;const pede=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;desenha()})};
+addEventListener('resize',pede);
+/* um scroll abre a porta inteira e segura um instante em "Pode entrar" */
+const passo=t=>{const d=Math.min(50,t-ant)/2600;ant=t;pos=alvo?Math.min(1,pos+d):Math.max(0,pos-d*1.6);desenha();if(pos!==alvo)requestAnimationFrame(passo)};
+const anda=a=>{if(alvo===a)return;const parado=pos===alvo;alvo=a;if(parado){ant=performance.now();requestAnimationFrame(passo)}};
+const entra=()=>{if(!alvo){trv=performance.now()+3800;anda(1)}};
+const preso=()=>performance.now()<trv&&scrollY<innerHeight*.5;
+addEventListener('wheel',e=>{if(calmo||e.ctrlKey||document.querySelector('dialog[open]'))return;if(!alvo&&scrollY<5&&e.deltaY>0){e.preventDefault();entra()}else if(preso()&&e.deltaY>0)e.preventDefault()},{passive:false});
+let ty=0;abre.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+abre.addEventListener('touchmove',e=>{if(calmo||e.touches.length>1||!e.cancelable)return;const sobe=ty-e.touches[0].clientY;if(sobe>0&&!alvo&&scrollY<5){e.preventDefault();if(sobe>6)entra()}else if(sobe>0&&preso())e.preventDefault()},{passive:false});
+addEventListener('scroll',()=>{if(!calmo){if(scrollY>innerHeight*.5){saiu=true;if(!alvo){alvo=1;if(pos===0)pos=1}}else if(scrollY<3&&saiu){saiu=false;trv=0;anda(0)}else if(scrollY>4&&!alvo)anda(1)}pede()},{passive:true});
+desenha();
+
+/* três profundidades (salão, cadeira, Vitor) acompanham o mouse; no toque, balançam de leve */
+if(!calmo){
+  const pal=$('pal'),so=$('solto'),mouse=matchMedia('(hover:hover)').matches;let mx=0,my=0,ix=0,iy=0,x=0,y=0,ult=0,ve=false;
+  const gira=t=>{if(!ve)return;if(!mouse){mx=Math.sin(t/2400)*.6;my=Math.sin(t/3300)*.5}
+    const c=1-Math.exp(-Math.min(50,t-ult)/320);ult=t;ix+=(mx-ix)*c;iy+=(my-iy)*c;x+=(ix-x)*c;y+=(iy-y)*c; /* duas suavizações: arranca e para devagar */
+    const u=pal.clientWidth/1440,a=Math.max(.45,u);
+    so.style.transform=`translate(${x*16*a}px,${16*a+y*6*a}px) rotate(${x*.3}deg) scale(1.04)`;
+    $('cad').style.transform=`translate(${x*6*a}px,${y*3*a}px) scale(1.04)`;$('fundo').style.transform=`translate(${-x*7*a}px,${-y*3*a}px) scale(1.04)`;requestAnimationFrame(gira)};
+  if(mouse){$('vitor').addEventListener('pointermove',e=>{const r=pal.getBoundingClientRect();mx=lim((e.clientX-r.left)/r.width*2-1,-1,1);my=lim((e.clientY-r.top)/r.height*2-1,-1,1)});$('vitor').addEventListener('pointerleave',()=>mx=my=0)}
+  new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!ve){ve=true;requestAnimationFrame(gira)}else ve=v}).observe(pal);
+}
+
+/* cortes: a passada revela cada foto quando o bloco entra na tela */
+if(!calmo){const g=$('gal');g.classList.add('pre');new IntersectionObserver(l=>{const v=l[0];if(v.intersectionRatio>.3){g.classList.remove('pre');g.classList.add('ver')}else if(!v.isIntersecting){g.classList.remove('ver');g.classList.add('pre')}},{threshold:[0,.3]}).observe(g)}
+
+/* cor do moletom */
+document.querySelectorAll('.cor button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.cor button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  $('mol').src=`img/moletom-${b.dataset.c}.webp`;$('mol').alt=`Moletom Deze6 ${b.dataset.c}, frente e costas`;
+});
+
+/* agendamento de demonstração: próximos dias de terça a sábado */
+const dias=[],dt=new Date();
+while(dias.length<5){dt.setDate(dt.getDate()+1);const n=dt.getDay();if(n>1)dias.push(['dom','seg','ter','qua','qui','sex','sáb'][n]+', '+dt.getDate()+'/'+(dt.getMonth()+1))}
+const horas=['9h','10h','11h','14h','15h30','17h','18h'];
+const ops=(id,n,l,m)=>$(id).innerHTML=l.map((t,i)=>`<label><input type="radio" id="${n}${i}" name="${n}" value="${i}"${i===m?' checked':''}><span>${t}</span></label>`).join('');
+ops('o-s','s',S.map(s=>s[0]),2);ops('o-d','d',dias,0);ops('o-h','h',horas,3);
+const val=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+const resumo=()=>{const s=S[val('s')],c=escolha&&E[escolha[0]],ok=!!c&&c.s===val('s');$('r-r').hidden=!ok;if(ok){$('r-i').src=`img/${c.f[escolha[1]][0]}.webp`;$('r-i').alt='Referência escolhida: '+c.n}$('r-s').textContent=s[0];$('r-d').textContent=dias[val('d')];$('r-h').textContent=horas[val('h')];$('r-v').textContent=rs(s[2]);$('r-t').textContent='Seu horário';$('r-b').textContent='Confirmar horário';$('r-p').textContent='Demonstração: nenhum horário é reservado de verdade.'};
+$('form').onchange=resumo;resumo();
+$('form').onsubmit=e=>{e.preventDefault();$('r-t').textContent='Horário simulado!';$('r-b').textContent='Tudo certo';$('r-p').textContent='No site final, este botão manda o pedido para o Vitor. Aqui nada foi enviado.'};
+const vai=i=>{$('s'+i).checked=true;resumo();$('agenda').scrollIntoView()};
+$('s-b').onclick=()=>vai(srv);
+$('quero').onclick=()=>{escolha=[est,ft];$('ref').close();trava(0);mostra(E[est].s);vai(E[est].s)};
+}
+</script>
+</body>
+</html>
